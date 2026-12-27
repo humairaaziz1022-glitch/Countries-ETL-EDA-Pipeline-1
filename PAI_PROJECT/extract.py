@@ -19,7 +19,7 @@ KEY_FILE = Path("api_key.txt")
 
 log = logging.getLogger(__name__)
 
-
+# Get the API key from the environment variable or api_key.txt file.
 def get_api_key() -> str:
     key = os.environ.get("RESTCOUNTRIES_API_KEY", "").strip()
     if not key and KEY_FILE.exists():
@@ -31,7 +31,7 @@ def get_api_key() -> str:
         )
     return key
 
-
+# Fetch country data from the API in pages of 100 records.
 def extract() -> list[dict]:
     """Request all countries page by page (100 per page) and save them unchanged."""
     headers = {"Authorization": f"Bearer {get_api_key()}"}
